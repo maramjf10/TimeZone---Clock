@@ -10,6 +10,9 @@ This allows users to explore the current time in different cities around the wor
 - **World Clock:** Displays live times across multiple cities around the world.
 - **Timezone Converter:** Converts a selected date and time from one timezone to another.
 
+<img width="1892" height="962" alt="w-1" src="https://github.com/user-attachments/assets/4fb7ac01-1b9d-46cb-8d0a-0e0a181c30e0" />
+
+
 ## Cities and Timezones
 
 The world clock includes:
@@ -24,6 +27,9 @@ The world clock includes:
 - Singapore — SGT
 - Sydney — AET
 - Mumbai — IST
+
+<img width="1891" height="967" alt="w-3" src="https://github.com/user-attachments/assets/6c34a04d-5a65-4c5d-bb03-ef97f2192619" />
+
 
 ## How It Works
 
@@ -45,6 +51,9 @@ Users select:
 - A date and time.
 - A source timezone.
 - A destination timezone.
+
+<img width="742" height="460" alt="w-2" src="https://github.com/user-attachments/assets/79f98106-b5fd-48e4-bf82-b086b798d154" />
+
 
 JavaScript calculates the corresponding moment in the source timezone and converts it into the destination timezone.
 
