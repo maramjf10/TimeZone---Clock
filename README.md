@@ -91,4 +91,4 @@ npm install
 npm run dev
 ```
 
-# made for academic purposes
+made for academic purposes
