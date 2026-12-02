@@ -1,0 +1,669 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   ROOT
+========================================= */
+
+:root {
+    --midnight: #17130f;
+    --dark: #211a14;
+    --parchment: #d8c49a;
+    --aged-paper: #c5ad7c;
+    --gold: #a58a5e;
+    --burgundy: #6c302c;
+    --ivory: #e9dfc5;
+    --muted: #a99b7e;
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--midnight);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--burgundy);
+    color: var(--ivory);
+}
+
+/* =========================================
+   MAIN BACKGROUND
+========================================= */
+
+.wonderland {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(116, 83, 48, 0.13),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #17130f,
+            #211a14 50%,
+            #17130f
+        );
+}
+
+.wonderland::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+    z-index: 0;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.topbar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 75px;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(165, 138, 94, 0.2);
+}
+
+.logo {
+    font-family: 'IM Fell English', serif;
+    font-size: 2.4rem;
+    color: var(--parchment);
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.topbar nav a,
+.header-note {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.topbar nav a {
+    transition: color 0.3s ease;
+}
+
+.topbar nav a:hover {
+    color: var(--parchment);
+}
+
+.header-note {
+    font-size: 0.58rem;
+}
+
+/* =========================================
+   HERO LAYOUT
+========================================= */
+
+.hero {
+    position: relative;
+    z-index: 1;
+    min-height: 760px;
+    padding: 95px 6% 110px;
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 55px;
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   MATCHED MAIN HEADINGS
+========================================= */
+
+.hero-left,
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+}
+
+.hero-left h1,
+.hero-right .section-heading h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.05;
+    text-align: center;
+    color: var(--ivory);
+    margin: 0 0 55px;
+    min-height: 2.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.hero-left h1 {
+    max-width: 700px;
+}
+
+.hero-right .section-heading {
+    width: 100%;
+    margin: 0;
+}
+
+.hero-right .section-heading h2 {
+    width: 100%;
+}
+
+.hero-right .section-heading h2 i {
+    color: var(--gold);
+    font-weight: 400;
+    margin-left: 10px;
+}
+
+.hero-right .section-heading h2 span{
+  display: block;
+}
+/* =========================================
+   MAIN CLOCK
+========================================= */
+
+.hero-clock {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(165, 138, 94, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(165, 138, 94, 0.12),
+            rgba(23, 19, 15, 0.2) 70%
+        );
+    box-shadow:
+        0 0 0 10px rgba(165, 138, 94, 0.08),
+        0 0 0 11px rgba(165, 138, 94, 0.35),
+        0 0 50px rgba(165, 138, 94, 0.12),
+        inset 0 0 35px rgba(165, 138, 94, 0.1);
+}
+
+.hero-clock::before,
+.hero-clock::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-clock::before {
+    inset: 12px;
+    border: 1px solid rgba(165, 138, 94, 0.3);
+}
+
+.hero-clock::after {
+    inset: -20px;
+    border: 1px solid rgba(165, 138, 94, 0.12);
+}
+
+
+.hero-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.6rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: var(--parchment);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-date {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.clock-location {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 5px;
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 55px;
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    transition: color 0.3s ease;
+}
+
+.explore-link:hover {
+    color: var(--ivory);
+}
+
+/* =========================================
+   CONVERTER
+========================================= */
+
+.converter-card {
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid rgba(165, 138, 94, 0.4);
+    background: rgba(37, 29, 21, 0.55);
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.converter-input {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.converter-input label {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin: 18px 0 12px;
+    text-align: left;
+}
+
+.converter-input label:first-child {
+    margin-top: 0;
+}
+
+.converter-input input,
+.converter-input select {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    background: rgba(216, 196, 154, 0.07);
+    color: var(--ivory);
+    border: 1px solid rgba(165, 138, 94, 0.45);
+    outline: none;
+    border-radius: 0;
+    font-size: 0.85rem;
+    color-scheme: dark;
+    transition: border-color 0.3s ease;
+}
+
+.converter-input input:focus,
+.converter-input select:focus {
+    border-color: var(--parchment);
+}
+
+.converter-input select option {
+    background: var(--dark);
+    color: var(--ivory);
+}
+
+
+
+#convert-button {
+    width: 100%;
+    min-height: 55px;
+    margin-top: 30px;
+    border: 1px solid var(--gold);
+    background: var(--burgundy);
+    color: var(--ivory);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+#convert-button:hover {
+    background: #84423a;
+    border-color: var(--parchment);
+}
+
+/* =========================================
+   CONVERSION RESULT
+========================================= */
+
+.conversion-result {
+    min-height: 180px;
+    border-top: 1px solid rgba(165, 138, 94, 0.3);
+    padding: 28px 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.result-decoration {
+    font-size: 1.5rem;
+    color: var(--gold);
+}
+
+.conversion-result p {
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+}
+
+.conversion-result h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: var(--parchment);
+}
+
+.result-date {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   WORLD CLOCK SECTION
+========================================= */
+
+.world-section {
+    position: relative;
+    z-index: 1;
+    padding: 110px 7%;
+    border-top: 1px solid rgba(165, 138, 94, 0.2);
+}
+
+.world-section .section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.world-section .section-heading span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.world-section .section-heading h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 18px;
+}
+
+.world-section .section-heading h2 i {
+    color: var(--gold);
+}
+
+.world-section .section-heading p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   WORLD CLOCK GRID
+========================================= */
+
+.clock-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 55px 20px;
+    border-top: 1px solid rgba(165, 138, 94, 0.2);
+}
+
+.footer-symbol {
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.5rem;
+    color: var(--parchment);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+footer span {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        padding: 75px 5%;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .hero-left h1,
+    .hero-right .section-heading h2 {
+        font-size: clamp(2.8rem, 4.5vw, 3.8rem);
+    }
+
+    .converter-card {
+        padding: 25px;
+    }
+
+    .hero-clock {
+        width: 270px;
+        height: 270px;
+    }
+
+    .clock-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .topbar nav {
+        gap: 18px;
+    }
+
+    .topbar nav a {
+        font-size: 0.55rem;
+        letter-spacing: 1.5px;
+    }
+
+    .header-note {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 6% 80px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 80px;
+    }
+
+    .hero-left h1,
+    .hero-right .section-heading h2 {
+        font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+        min-height: auto;
+        margin-bottom: 35px;
+    }
+
+    .hero-clock {
+        width: 260px;
+        height: 260px;
+    }
+
+    .hero-time {
+        font-size: 3rem;
+    }
+
+    .explore-link {
+        margin-top: 45px;
+    }
+
+    .converter-card {
+        padding: 25px 20px;
+    }
+
+    .world-section {
+        padding: 75px 6%;
+    }
+
+    .world-section .section-heading h2 {
+        font-size: 2.7rem;
+    }
+
+    .clock-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 45px 15px;
+    }
+}
+
+/* =========================================
+   WORLD CLOCK CARDS
+========================================= */
+
+.world-clock-card {
+    position: relative;
+    padding: 35px 28px;
+    min-height: 220px;
+    border: 1px solid rgba(165, 138, 94, 0.35);
+    background: rgba(37, 29, 21, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.world-clock-card:hover {
+    border-color: var(--gold);
+    background: rgba(65, 48, 32, 0.5);
+}
+
+.world-clock-number {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    color: rgba(165, 138, 94, 0.6);
+    font-family: 'IM Fell English', serif;
+    font-size: 1rem;
+}
+
+.world-clock-location h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--parchment);
+}
+
+.world-clock-location span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.world-clock-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.7rem;
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+}
+
+.world-clock-date {
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.world-clock-zone {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
